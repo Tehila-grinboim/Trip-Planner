@@ -13,16 +13,17 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<TripContext>(options =>                              // ← חדש
     options.UseSqlServer(builder.Configuration.GetConnectionString("TripDb")));     // ← חדש
 
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-
-builder.Services.AddOpenApi();
+// Swagger: סורק את ה-Controllers ובונה מהם תיעוד
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();   // מגיש את קובץ התיעוד בכתובת /swagger/v1/swagger.json
+    app.UseSwaggerUI(); // מגיש את הממשק הגרפי בכתובת /swagger
 }
 
 app.UseHttpsRedirection();

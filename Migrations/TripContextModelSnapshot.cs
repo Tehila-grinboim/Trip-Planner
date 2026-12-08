@@ -35,6 +35,28 @@ namespace TripPlannerApi.Migrations
                     b.HasIndex("TripsId");
 
                     b.ToTable("TagTrip");
+
+                    b.HasData(
+                        new
+                        {
+                            TagsId = 1,
+                            TripsId = 1
+                        },
+                        new
+                        {
+                            TagsId = 3,
+                            TripsId = 1
+                        },
+                        new
+                        {
+                            TagsId = 2,
+                            TripsId = 2
+                        },
+                        new
+                        {
+                            TagsId = 1,
+                            TripsId = 3
+                        });
                 });
 
             modelBuilder.Entity("TripPlannerApi.Models.Booking", b =>
@@ -51,8 +73,9 @@ namespace TripPlannerApi.Migrations
                     b.Property<int>("People")
                         .HasColumnType("int");
 
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("TripId")
                         .HasColumnType("int");
@@ -67,6 +90,35 @@ namespace TripPlannerApi.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Bookings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            People = 2,
+                            Status = "Active",
+                            TripId = 1,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            People = 4,
+                            Status = "Active",
+                            TripId = 3,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            People = 1,
+                            Status = "Active",
+                            TripId = 5,
+                            UserId = 1
+                        });
                 });
 
             modelBuilder.Entity("TripPlannerApi.Models.Tag", b =>
@@ -79,11 +131,29 @@ namespace TripPlannerApi.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "משפחתי"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "קשה"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "נגיש"
+                        });
                 });
 
             modelBuilder.Entity("TripPlannerApi.Models.Trip", b =>
@@ -99,29 +169,124 @@ namespace TripPlannerApi.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("Destination")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.Property<int>("MaxPeople")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Trips");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Date = new DateTime(2027, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "תיאור טיול 1",
+                            Destination = "צפון",
+                            ImageUrl = "images/trip1.jpg",
+                            MaxPeople = 40,
+                            Name = "טיול 1",
+                            Price = 150m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Date = new DateTime(2027, 3, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "תיאור טיול 2",
+                            Destination = "דרום",
+                            ImageUrl = "images/trip2.jpg",
+                            MaxPeople = 30,
+                            Name = "טיול 2",
+                            Price = 220m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Date = new DateTime(2027, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "תיאור טיול 3",
+                            Destination = "מרכז",
+                            ImageUrl = "images/trip3.jpg",
+                            MaxPeople = 50,
+                            Name = "טיול 3",
+                            Price = 90m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Date = new DateTime(2027, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "תיאור טיול 4",
+                            Destination = "צפון",
+                            ImageUrl = "images/trip4.jpg",
+                            MaxPeople = 20,
+                            Name = "טיול 4",
+                            Price = 300m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Date = new DateTime(2027, 5, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "תיאור טיול 5",
+                            Destination = "ירושלים",
+                            ImageUrl = "images/trip5.jpg",
+                            MaxPeople = 45,
+                            Name = "טיול 5",
+                            Price = 120m
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Date = new DateTime(2027, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "תיאור טיול 6",
+                            Destination = "דרום",
+                            ImageUrl = "images/trip6.jpg",
+                            MaxPeople = 25,
+                            Name = "טיול 6",
+                            Price = 250m
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Date = new DateTime(2027, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "תיאור טיול 7",
+                            Destination = "מרכז",
+                            ImageUrl = "images/trip7.jpg",
+                            MaxPeople = 60,
+                            Name = "טיול 7",
+                            Price = 80m
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Date = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "טיול שכבר עבר",
+                            Destination = "צפון",
+                            ImageUrl = "images/trip8.jpg",
+                            MaxPeople = 35,
+                            Name = "טיול 8",
+                            Price = 180m
+                        });
                 });
 
             modelBuilder.Entity("TripPlannerApi.Models.User", b =>
@@ -134,22 +299,46 @@ namespace TripPlannerApi.Migrations
 
                     b.Property<string>("FullName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Role")
-                        .HasColumnType("int");
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FullName = "מנהלת המערכת",
+                            Name = "admin",
+                            PasswordHash = "240BE518FABD2724DDB6F04EEB1DA5967448D7E831C08C8FA822809F74C720A9",
+                            Role = "Admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            FullName = "משתמשת רגילה",
+                            Name = "user1",
+                            PasswordHash = "E606E38B0D8C19B24CF0EE3808183162EA7CD63FF7912DBB22B5E803286B4446",
+                            Role = "User"
+                        });
                 });
 
             modelBuilder.Entity("TagTrip", b =>

@@ -4,24 +4,27 @@ namespace TripPlannerApi.DTOs
 {
     public class CreateTripDto
     {
-        [Required, StringLength(100)]
-        public string Name { get; set; } = "";
+        [Required]
+        [MaxLength(100)]
+        public required string Name { get; set; }
 
-        [Required, StringLength(100)]
-        public string Destination { get; set; } = "";
+        [Required]
+        [MaxLength(100)]
+        public required string Destination { get; set; }
 
-        public DateTime Date { get; set; }
+        [Required]
+        public required DateTime Date { get; set; }
 
-        [Range(0.01, 100000)]
-        public decimal Price { get; set; }
+        [Range(0.01, 100000, ErrorMessage = "המחיר חייב להיות בין 0.01 ל-100,000")]
+        public required decimal Price { get; set; }
 
-        [Range(1, 1000)]
-        public int MaxPeople { get; set; }
+        [Range(1, 1000, ErrorMessage = "מספר המקומות חייב להיות בין 1 ל-1000")]
+        public required int MaxPeople { get; set; }
 
-        [StringLength(1000)]
+        [MaxLength(1000)]
         public string Description { get; set; } = "";
 
-        [StringLength(300)]
+        [MaxLength(300)]
         public string ImageUrl { get; set; } = "";
     }
 }

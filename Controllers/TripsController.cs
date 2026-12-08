@@ -1,10 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TripPlannerApi.Data;
 using TripPlannerApi.DTOs;
-using static TripPlannerApi.Models.Enums;
 using TripPlannerApi.Models;
+using static TripPlannerApi.Models.Enums;
 
 namespace TripPlannerApi.Controllers
 {
@@ -12,10 +11,35 @@ namespace TripPlannerApi.Controllers
     [Route("trips")]
     public class TripsController(TripContext context) : ControllerBase
     {
-        //GET /trips/{id}
-        [HttpGet("{id:int}")]
-        [ProducesResponseType(typeof(TripDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        // GET /trips - רשימת כל הטיולים
+        [HttpGet]
+        public async Task<ActionResult<List<TripDto>>> GetAll()
+        {
+            var trips = await context.Trips
+                .AsNoTracking()
+                .OrderBy(t => t.Date)
+                .Select(t => new TripDto
+                {
+                    Id = t.Id,
+                    Name = t.Name,
+                    Destination = t.Destination,
+                    Date = t.Date,
+                    Price = t.Price,
+                    MaxPeople = t.MaxPeople,
+                    Description = t.Description,
+                    ImageUrl = t.ImageUrl,
+                    RegisteredCount = t.Bookings
+                        .Where(b => b.Status == BookingStatus.Active)
+                        .Sum(b => b.People),
+                    Tags = t.Tags.Select(g => g.Name).ToList()
+                })
+                .ToListAsync();
+
+            return Ok(trips);
+        }
+
+        // GET /trips/5 - טיול בודד כולל כמות נרשמים
+        [HttpGet("{id}")]
         public async Task<ActionResult<TripDto>> GetById(int id)
         {
             var trip = await context.Trips
@@ -38,26 +62,26 @@ namespace TripPlannerApi.Controllers
                 })
                 .FirstOrDefaultAsync();
 
+            // חוק עסק: טיול לא קיים
             if (trip == null)
-                return NotFound(new { message = $"טיול עם מזהה {id} לא נמצא" });
+                return NotFound("הטיול לא נמצא");
 
             return Ok(trip);
         }
 
-
-        // POST /trips?userId=1
+        // POST /trips?userId=1 - הוספת טיול (אדמינית בלבד)
         [HttpPost]
-        [ProducesResponseType(typeof(TripDto), StatusCodes.Status201Created)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        public async Task<ActionResult<TripDto>> Create([FromQuery] int userId, CreateTripDto dto)
+        public async Task<ActionResult<TripDto>> Create([FromQuery] int userId, [FromBody] CreateTripDto dto)
         {
+            // 1. בדיקת הרשאת אדמינית
             if (!await IsAdmin(userId))
-                return StatusCode(StatusCodes.Status403Forbidden, new { message = "רק אדמינית יכולה להוסיף טיול" });
+                return StatusCode(403, "רק אדמינית יכולה להוסיף טיול");
 
+            // 2. תאריך שכבר עבר
             if (dto.Date.Date < DateTime.Today)
-                return BadRequest(new { message = "אי אפשר להוסיף טיול בתאריך שכבר עבר" });
+                return BadRequest("אי אפשר להוסיף טיול בתאריך שכבר עבר");
 
+            // הכול תקין - יוצרים טיול
             var trip = new Trip
             {
                 Name = dto.Name,
@@ -72,7 +96,7 @@ namespace TripPlannerApi.Controllers
             context.Trips.Add(trip);
             await context.SaveChangesAsync();
 
-            var result = new TripDto
+            return StatusCode(201, new TripDto
             {
                 Id = trip.Id,
                 Name = trip.Name,
@@ -82,34 +106,29 @@ namespace TripPlannerApi.Controllers
                 MaxPeople = trip.MaxPeople,
                 Description = trip.Description,
                 ImageUrl = trip.ImageUrl
-            };
-
-            return CreatedAtAction(nameof(GetById), new { id = trip.Id }, result);
+            });
         }
 
-
-
-        // PUT /trips/5?userId=1
-        [HttpPut("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [ProducesResponseType(StatusCodes.Status409Conflict)]
-        public async Task<IActionResult> Update(int id, [FromQuery] int userId, UpdateTripDto dto)
+        // PUT /trips/5?userId=1 - עדכון טיול (אדמינית בלבד)
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromQuery] int userId, [FromBody] UpdateTripDto dto)
         {
+            // 1. בדיקת הרשאת אדמינית
             if (!await IsAdmin(userId))
-                return StatusCode(StatusCodes.Status403Forbidden, new { message = "רק אדמינית יכולה לעדכן טיול" });
+                return StatusCode(403, "רק אדמינית יכולה לעדכן טיול");
 
+            // 2. הטיול קיים?
             var trip = await context.Trips.FindAsync(id);
             if (trip == null)
-                return NotFound(new { message = $"טיול עם מזהה {id} לא נמצא" });
+                return NotFound("הטיול לא נמצא");
 
+            // 3. חוק עסק: אי אפשר לערוך טיול שיש לו נרשמים
             if (await HasRegistrations(id))
-                return Conflict(new { message = "אי אפשר לעדכן טיול שיש לו נרשמים" });
+                return Conflict("אי אפשר לעדכן טיול שיש לו נרשמים");
 
+            // 4. תאריך שכבר עבר
             if (dto.Date.Date < DateTime.Today)
-                return BadRequest(new { message = "אי אפשר לקבוע טיול לתאריך שכבר עבר" });
+                return BadRequest("אי אפשר לקבוע טיול לתאריך שכבר עבר");
 
             trip.Name = dto.Name;
             trip.Destination = dto.Destination;
@@ -123,23 +142,22 @@ namespace TripPlannerApi.Controllers
             return NoContent();
         }
 
-        // DELETE /trips/5?userId=1
-        [HttpDelete("{id:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        // DELETE /trips/5?userId=1 - מחיקת טיול (אדמינית בלבד)
+        [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id, [FromQuery] int userId)
         {
+            // 1. בדיקת הרשאת אדמינית
             if (!await IsAdmin(userId))
-                return StatusCode(StatusCodes.Status403Forbidden, new { message = "רק אדמינית יכולה למחוק טיול" });
+                return StatusCode(403, "רק אדמינית יכולה למחוק טיול");
 
+            // 2. הטיול קיים?
             var trip = await context.Trips.FindAsync(id);
             if (trip == null)
-                return NotFound(new { message = $"טיול עם מזהה {id} לא נמצא" });
+                return NotFound("הטיול לא נמצא");
 
+            // 3. חוק עסק: אי אפשר למחוק טיול שיש לו נרשמים
             if (await HasRegistrations(id))
-                return Conflict(new { message = "אי אפשר למחוק טיול שיש לו נרשמים" });
+                return Conflict("אי אפשר למחוק טיול שיש לו נרשמים");
 
             context.Trips.Remove(trip);
             await context.SaveChangesAsync();
@@ -147,26 +165,26 @@ namespace TripPlannerApi.Controllers
         }
 
         // POST /trips/5/tags/2?userId=1 - הוספת תגית לטיול
-        [HttpPost("{id:int}/tags/{tagId:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [HttpPost("{id}/tags/{tagId}")]
         public async Task<IActionResult> AddTag(int id, int tagId, [FromQuery] int userId)
         {
+            // 1. בדיקת הרשאת אדמינית
             if (!await IsAdmin(userId))
-                return StatusCode(StatusCodes.Status403Forbidden, new { message = "רק אדמינית יכולה לשנות תגיות" });
+                return StatusCode(403, "רק אדמינית יכולה לשנות תגיות");
 
+            // 2. הטיול קיים?
             var trip = await context.Trips.Include(t => t.Tags).FirstOrDefaultAsync(t => t.Id == id);
             if (trip == null)
-                return NotFound(new { message = $"טיול עם מזהה {id} לא נמצא" });
+                return NotFound("הטיול לא נמצא");
 
+            // 3. התגית קיימת?
             var tag = await context.Tags.FindAsync(tagId);
             if (tag == null)
-                return NotFound(new { message = $"תגית עם מזהה {tagId} לא נמצאה" });
+                return NotFound("התגית לא נמצאה");
 
+            // 4. התגית כבר משויכת?
             if (trip.Tags.Any(g => g.Id == tagId))
-                return Conflict(new { message = "התגית כבר משויכת לטיול" });
+                return Conflict("התגית כבר משויכת לטיול");
 
             trip.Tags.Add(tag);
             await context.SaveChangesAsync();
@@ -174,45 +192,40 @@ namespace TripPlannerApi.Controllers
         }
 
         // DELETE /trips/5/tags/2?userId=1 - הסרת תגית מטיול
-        [HttpDelete("{id:int}/tags/{tagId:int}")]
-        [ProducesResponseType(StatusCodes.Status204NoContent)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [HttpDelete("{id}/tags/{tagId}")]
         public async Task<IActionResult> RemoveTag(int id, int tagId, [FromQuery] int userId)
         {
+            // 1. בדיקת הרשאת אדמינית
             if (!await IsAdmin(userId))
-                return StatusCode(StatusCodes.Status403Forbidden, new { message = "רק אדמינית יכולה לשנות תגיות" });
+                return StatusCode(403, "רק אדמינית יכולה לשנות תגיות");
 
+            // 2. הטיול קיים?
             var trip = await context.Trips.Include(t => t.Tags).FirstOrDefaultAsync(t => t.Id == id);
             if (trip == null)
-                return NotFound(new { message = $"טיול עם מזהה {id} לא נמצא" });
+                return NotFound("הטיול לא נמצא");
 
+            // 3. התגית משויכת לטיול?
             var tag = trip.Tags.FirstOrDefault(g => g.Id == tagId);
             if (tag == null)
-                return NotFound(new { message = "התגית לא משויכת לטיול הזה" });
+                return NotFound("התגית לא משויכת לטיול הזה");
 
             trip.Tags.Remove(tag);
             await context.SaveChangesAsync();
             return NoContent();
         }
 
-        //פונקציות עזר
-        //בדיקה אם המשתמש הוא אדמין
+        // פונקציות עזר
+
+        // בדיקה אם המשתמש הוא אדמין
         private async Task<bool> IsAdmin(int userId)
         {
             return await context.Users.AnyAsync(u => u.Id == userId && u.Role == UserRole.Admin);
         }
-        //בודקת אם יש לטיול הזמנות פעילות
+
+        // בדיקה אם יש לטיול הזמנות פעילות
         private async Task<bool> HasRegistrations(int tripId)
         {
             return await context.Bookings.AnyAsync(b => b.TripId == tripId && b.Status == BookingStatus.Active);
         }
-
-
-
-
-
-
-
     }
 }

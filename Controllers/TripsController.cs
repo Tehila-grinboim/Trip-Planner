@@ -13,7 +13,7 @@ namespace TripPlannerApi.Controllers
     public class TripsController(TripContext context) : ControllerBase
     {
         //GET /trips/{id}
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         [ProducesResponseType(typeof(TripDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<TripDto>> GetById(int id)
@@ -90,7 +90,7 @@ namespace TripPlannerApi.Controllers
 
 
         // PUT /trips/5?userId=1
-        [HttpPut("{id}")]
+        [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -122,6 +122,80 @@ namespace TripPlannerApi.Controllers
             await context.SaveChangesAsync();
             return NoContent();
         }
+
+        // DELETE /trips/5?userId=1
+        [HttpDelete("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        public async Task<IActionResult> Delete(int id, [FromQuery] int userId)
+        {
+            if (!await IsAdmin(userId))
+                return StatusCode(StatusCodes.Status403Forbidden, new { message = "רק אדמינית יכולה למחוק טיול" });
+
+            var trip = await context.Trips.FindAsync(id);
+            if (trip == null)
+                return NotFound(new { message = $"טיול עם מזהה {id} לא נמצא" });
+
+            if (await HasRegistrations(id))
+                return Conflict(new { message = "אי אפשר למחוק טיול שיש לו נרשמים" });
+
+            context.Trips.Remove(trip);
+            await context.SaveChangesAsync();
+            return NoContent();
+        }
+
+        // POST /trips/5/tags/2?userId=1 - הוספת תגית לטיול
+        [HttpPost("{id:int}/tags/{tagId:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        public async Task<IActionResult> AddTag(int id, int tagId, [FromQuery] int userId)
+        {
+            if (!await IsAdmin(userId))
+                return StatusCode(StatusCodes.Status403Forbidden, new { message = "רק אדמינית יכולה לשנות תגיות" });
+
+            var trip = await context.Trips.Include(t => t.Tags).FirstOrDefaultAsync(t => t.Id == id);
+            if (trip == null)
+                return NotFound(new { message = $"טיול עם מזהה {id} לא נמצא" });
+
+            var tag = await context.Tags.FindAsync(tagId);
+            if (tag == null)
+                return NotFound(new { message = $"תגית עם מזהה {tagId} לא נמצאה" });
+
+            if (trip.Tags.Any(g => g.Id == tagId))
+                return Conflict(new { message = "התגית כבר משויכת לטיול" });
+
+            trip.Tags.Add(tag);
+            await context.SaveChangesAsync();
+            return NoContent();
+        }
+
+        // DELETE /trips/5/tags/2?userId=1 - הסרת תגית מטיול
+        [HttpDelete("{id:int}/tags/{tagId:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> RemoveTag(int id, int tagId, [FromQuery] int userId)
+        {
+            if (!await IsAdmin(userId))
+                return StatusCode(StatusCodes.Status403Forbidden, new { message = "רק אדמינית יכולה לשנות תגיות" });
+
+            var trip = await context.Trips.Include(t => t.Tags).FirstOrDefaultAsync(t => t.Id == id);
+            if (trip == null)
+                return NotFound(new { message = $"טיול עם מזהה {id} לא נמצא" });
+
+            var tag = trip.Tags.FirstOrDefault(g => g.Id == tagId);
+            if (tag == null)
+                return NotFound(new { message = "התגית לא משויכת לטיול הזה" });
+
+            trip.Tags.Remove(tag);
+            await context.SaveChangesAsync();
+            return NoContent();
+        }
+
         //פונקציות עזר
         //בדיקה אם המשתמש הוא אדמין
         private async Task<bool> IsAdmin(int userId)

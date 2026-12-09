@@ -13,6 +13,8 @@ namespace TripPlannerApi.Controllers
     {
         // GET /trips?destination=צפון&sortBy=price&sortDir=desc&page=1&pageSize=10 - רשימת טיולים עם סינון, מיון ועימוד
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<TripPageDto>> GetAll([FromQuery] TripQueryDto q)
         {
             // חוק עסק: ערכי עימוד לא תקינים
@@ -84,6 +86,7 @@ namespace TripPlannerApi.Controllers
 
         // GET /trips/available - טיולים עתידיים שעדיין יש בהם מקום
         [HttpGet("available")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<TripDto>>> GetAvailable()
         {
             var trips = await context.Trips
@@ -116,6 +119,8 @@ namespace TripPlannerApi.Controllers
 
         // GET /trips/5 - טיול בודד כולל כמות נרשמים
         [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<TripDto>> GetById(int id)
         {
             var trip = await context.Trips
@@ -147,6 +152,9 @@ namespace TripPlannerApi.Controllers
 
         // POST /trips?userId=1 - הוספת טיול (אדמינית בלבד)
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<ActionResult<TripDto>> Create([FromQuery] int userId, [FromBody] CreateTripDto dto)
         {
             // 1. בדיקת הרשאת אדמינית
@@ -187,6 +195,11 @@ namespace TripPlannerApi.Controllers
 
         // PUT /trips/5?userId=1 - עדכון טיול (אדמינית בלבד)
         [HttpPut("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<IActionResult> Update(int id, [FromQuery] int userId, [FromBody] UpdateTripDto dto)
         {
             // 1. בדיקת הרשאת אדמינית
@@ -220,6 +233,10 @@ namespace TripPlannerApi.Controllers
 
         // DELETE /trips/5?userId=1 - מחיקת טיול (אדמינית בלבד)
         [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<IActionResult> Delete(int id, [FromQuery] int userId)
         {
             // 1. בדיקת הרשאת אדמינית
@@ -242,6 +259,10 @@ namespace TripPlannerApi.Controllers
 
         // POST /trips/5/tags/2?userId=1 - הוספת תגית לטיול
         [HttpPost("{id}/tags/{tagId}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<IActionResult> AddTag(int id, int tagId, [FromQuery] int userId)
         {
             // 1. בדיקת הרשאת אדמינית
@@ -269,6 +290,9 @@ namespace TripPlannerApi.Controllers
 
         // DELETE /trips/5/tags/2?userId=1 - הסרת תגית מטיול
         [HttpDelete("{id}/tags/{tagId}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> RemoveTag(int id, int tagId, [FromQuery] int userId)
         {
             // 1. בדיקת הרשאת אדמינית

@@ -11,6 +11,7 @@ namespace TripPlannerApi.Controllers
     {
         // GET /tags - כל התגיות
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<TagDto>>> GetAll()
         {
             var tags = await context.Tags

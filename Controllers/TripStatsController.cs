@@ -12,6 +12,7 @@ namespace TripPlannerApi.Controllers
     {
         // GET /stats/destinations - כמות נרשמים לכל יעד
         [HttpGet("destinations")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<DestinationStatDto>>> GetDestinations()
         {
             var stats = await context.Bookings
@@ -31,6 +32,8 @@ namespace TripPlannerApi.Controllers
 
         // GET /stats/top-trips?n=5 - הטיולים הפופולריים ביותר
         [HttpGet("top-trips")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<List<TopTripDto>>> GetTopTrips([FromQuery] int n = 5)
         {
             // חוק עסק: n בטווח הגיוני

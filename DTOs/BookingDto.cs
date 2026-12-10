@@ -14,5 +14,11 @@
         public DateTime TripDate { get; set; }
         public decimal Price { get; set; }
         public string ImageUrl { get; set; } = "";
+
+        // מאפיינים מחושבים
+        public decimal TotalPrice => Price * People;
+
+        public bool CanCancel => Status == "Active" && TripDate >= DateTime.Today.AddDays(3);
     }
+
 }

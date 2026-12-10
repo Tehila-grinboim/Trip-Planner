@@ -25,6 +25,10 @@ namespace TripPlannerApi.Controllers
             if (q.PageSize > 50)
                 q.PageSize = 50;
 
+            // חוק עסק: טווח מחירים לא הגיוני
+            if (q.MinPrice.HasValue && q.MaxPrice.HasValue && q.MinPrice > q.MaxPrice)
+                return BadRequest("מחיר מינימום לא יכול להיות גדול ממחיר מקסימום");
+
             // 1. בונים את השאילתה - עדיין לא נשלח כלום למסד
             IQueryable<Trip> query = context.Trips.AsNoTracking();
 

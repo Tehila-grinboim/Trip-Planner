@@ -14,6 +14,9 @@ namespace TripPlannerApi.Controllers
     {
         // POST /users - הרשמה
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<ActionResult<UserDto>> Register([FromBody] RegisterDto dto)
         {
             // חוק עסק: שם משתמש כבר קיים
@@ -45,6 +48,9 @@ namespace TripPlannerApi.Controllers
             return StatusCode(201, result);
         }
         [HttpPost("/login")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<UserDto>> Login([FromBody] LoginDto dto)
         {
             var user = await context.Users.FirstOrDefaultAsync(u => u.Name == dto.Name);
@@ -62,6 +68,7 @@ namespace TripPlannerApi.Controllers
         }
 
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<UserDto>>> GetAll()
         {
             var users = await context.Users.AsNoTracking().Select(u => new UserDto
@@ -78,6 +85,7 @@ namespace TripPlannerApi.Controllers
 
         // GET /users/inactive - משתמשות שאין להן אף הזמנה
         [HttpGet("inactive")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<UserDto>>> GetInactive()
         {
             var users = await context.Users
@@ -97,6 +105,8 @@ namespace TripPlannerApi.Controllers
 
         // GET /users/5/history - כל ההזמנות של משתמשת, כולל מבוטלות
         [HttpGet("{id}/history")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<List<BookingDto>>> GetHistory(int id)
         {
             // משתמשת לא קיימת
@@ -127,6 +137,8 @@ namespace TripPlannerApi.Controllers
         }
 
         [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<UserDto>> GetById(int id)
         {
             var user = await context.Users.FindAsync(id);

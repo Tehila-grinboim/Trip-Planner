@@ -14,6 +14,8 @@ namespace TripPlannerApi.Controllers
     {
         // GET /bookings?userId=2 - ההזמנות של משתמשת
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<List<BookingDto>>> GetByUser([FromQuery] int userId)
         {
             // חוק עסק: משתמשת לא קיימת
@@ -45,6 +47,10 @@ namespace TripPlannerApi.Controllers
 
         // POST /bookings - הרשמה לטיול
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<ActionResult<BookingDto>> Create([FromBody] CreateBookingDto dto)
         {
             // פותחים טרנזקציה - כל הבדיקות והשמירה כיחידה אחת
@@ -114,6 +120,9 @@ namespace TripPlannerApi.Controllers
         }
         // DELETE /bookings/5 - ביטול הרשמה
         [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Cancel(int id)
         {
             var booking = await context.Bookings

@@ -12,9 +12,12 @@ namespace TripPlannerApi.Controllers
     {
         // GET /stats/destinations - כמות נרשמים לכל יעד
         [HttpGet("destinations")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<DestinationStatDto>>> GetDestinations()
         {
-            var stats = await context.Bookings
+            //ToQueryString - מאפשר לנו לראות את ה-SQL שנוצר ע"י EF Core
+            // 1. בונים את השאילתה - עדיין לא נשלח כלום למסד
+            var query = context.Bookings
                 .AsNoTracking()
                 .Where(b => b.Status == BookingStatus.Active)
                 .GroupBy(b => b.Trip!.Destination)
@@ -23,14 +26,21 @@ namespace TripPlannerApi.Controllers
                     Destination = g.Key,
                     TotalPeople = g.Sum(b => b.People)
                 })
-                .OrderByDescending(s => s.TotalPeople)
-                .ToListAsync();
+                .OrderByDescending(s => s.TotalPeople);
+
+            // 2. הדפסת ה-SQL שנוצר - לפני שהוא נשלח למסד
+            Console.WriteLine(query.ToQueryString());
+
+            // 3. רק עכשיו שולחים למסד
+            var stats = await query.ToListAsync();
 
             return Ok(stats);
         }
 
         // GET /stats/top-trips?n=5 - הטיולים הפופולריים ביותר
         [HttpGet("top-trips")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<List<TopTripDto>>> GetTopTrips([FromQuery] int n = 5)
         {
             // חוק עסק: n בטווח הגיוני

@@ -27,6 +27,7 @@ namespace TripPlannerApi.Data
             modelBuilder.Entity<Trip>().Property(t => t.ImageUrl).HasMaxLength(300);
             modelBuilder.Entity<Trip>().Property(t => t.Price).HasPrecision(10, 2);
             modelBuilder.Entity<Trip>().Ignore(t => t.IsPast);
+            modelBuilder.Entity<Trip>().Ignore(t => t.AvailableSeats);
 
             modelBuilder.Entity<Trip>().HasMany(t => t.Tags).WithMany(g => g.Trips).UsingEntity(j => j.HasData(
               new { TripsId = 1, TagsId = 1 },

@@ -1,4 +1,6 @@
-﻿namespace TripPlannerApi.Models
+﻿using static TripPlannerApi.Models.Enums;
+
+namespace TripPlannerApi.Models
 {
     public class Trip
     {
@@ -15,5 +17,9 @@
         public List<Tag> Tags { get; set; } = new();
 
         public bool IsPast => Date < DateTime.Today;
+
+        public int AvailableSeats => MaxPeople - Bookings
+            .Where(b => b.Status == BookingStatus.Active)
+            .Sum(b => b.People);
     }
 }

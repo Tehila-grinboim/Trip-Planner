@@ -12,13 +12,14 @@ builder.Services.AddControllers();
 
 builder.Services.AddDbContext<TripContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("TripDb"))
-    .LogTo(Console.WriteLine, LogLevel.Information));;
+    .LogTo(Console.WriteLine, LogLevel.Information));
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 
 builder.Services.AddOpenApi();
 
 builder.Services.AddSwaggerGen();
+
 
 var app = builder.Build();
 

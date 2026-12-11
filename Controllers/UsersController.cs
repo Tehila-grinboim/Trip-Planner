@@ -76,6 +76,56 @@ namespace TripPlannerApi.Controllers
             return Ok(users);
         }
 
+        // GET /users/inactive - משתמשות שאין להן אף הזמנה
+        [HttpGet("inactive")]
+        public async Task<ActionResult<List<UserDto>>> GetInactive()
+        {
+            var users = await context.Users
+                .AsNoTracking()
+                .Where(u => !u.Bookings.Any())
+                .Select(u => new UserDto
+                {
+                    Id = u.Id,
+                    Name = u.Name,
+                    FullName = u.FullName,
+                    Role = u.Role.ToString()
+                })
+                .ToListAsync();
+
+            return Ok(users);
+        }
+
+        // GET /users/5/history - כל ההזמנות של משתמשת, כולל מבוטלות
+        [HttpGet("{id}/history")]
+        public async Task<ActionResult<List<BookingDto>>> GetHistory(int id)
+        {
+            // משתמשת לא קיימת
+            bool exists = await context.Users.AnyAsync(u => u.Id == id);
+            if (!exists)
+                return NotFound("המשתמשת לא נמצאה");
+
+            var history = await context.Bookings
+                .AsNoTracking()
+                .Where(b => b.UserId == id)
+                .OrderByDescending(b => b.CreatedAt)
+                .Select(b => new BookingDto
+                {
+                    Id = b.Id,
+                    People = b.People,
+                    CreatedAt = b.CreatedAt,
+                    Status = b.Status.ToString(),
+                    TripId = b.TripId,
+                    TripName = b.Trip!.Name,
+                    Destination = b.Trip.Destination,
+                    TripDate = b.Trip.Date,
+                    Price = b.Trip.Price,
+                    ImageUrl = b.Trip.ImageUrl
+                })
+                .ToListAsync();
+
+            return Ok(history);
+        }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<UserDto>> GetById(int id)
         {

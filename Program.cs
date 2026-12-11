@@ -10,8 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 
-builder.Services.AddDbContext<TripContext>(options =>                              // ← חדש
-    options.UseSqlServer(builder.Configuration.GetConnectionString("TripDb")));     // ← חדש
+builder.Services.AddDbContext<TripContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("TripDb"))
+    .LogTo(Console.WriteLine, LogLevel.Information));
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 

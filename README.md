@@ -82,7 +82,7 @@
 | GET | `/stats/destinations` | כמות נרשמים לכל יעד (GroupBy) |
 | GET | `/stats/top-trips?n=5` | הטיולים עם הכי הרבה נרשמים |
 | GET | `/trips/available` | טיולים עתידיים שיש בהם מקום |
-| GET | `/users/inactive` | משתמשות שאין להן אף הזמנה |
+| GET | `/users/inactive` | משתמשות שאין להן אף הזמנה פעילה |
 | GET | `/users/{id}/history` | כל ההזמנות של משתמשת, כולל מבוטלות |
 
 ## מגבלה מוכרת

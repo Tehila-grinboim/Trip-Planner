@@ -83,14 +83,14 @@ namespace TripPlannerApi.Controllers
             return Ok(users);
         }
 
-        // GET /users/inactive - משתמשות שאין להן אף הזמנה
+        // GET /users/inactive - משתמשות שאין להן אף הזמנה פעילה
         [HttpGet("inactive")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<List<UserDto>>> GetInactive()
         {
             var users = await context.Users
                 .AsNoTracking()
-                .Where(u => !u.Bookings.Any())
+                .Where(u => !u.Bookings.Any(b => b.Status == BookingStatus.Active))
                 .Select(u => new UserDto
                 {
                     Id = u.Id,

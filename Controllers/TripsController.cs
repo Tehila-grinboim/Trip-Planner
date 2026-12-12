@@ -234,7 +234,6 @@ namespace TripPlannerApi.Controllers
             await context.SaveChangesAsync();
             return NoContent();
         }
-
         // DELETE /trips/5?userId=1 - מחיקת טיול (אדמינית בלבד)
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -256,11 +255,23 @@ namespace TripPlannerApi.Controllers
             if (await HasRegistrations(id))
                 return Conflict("אי אפשר למחוק טיול שיש לו נרשמים");
 
+            // טרנזקציה: מוחקים את ההזמנות המבוטלות ואת הטיול כיחידה אחת
+            using var transaction = await context.Database.BeginTransactionAsync();
+
+            // 4. ההזמנות המבוטלות של הטיול (טבלת Bookings)
+            var cancelled = await context.Bookings
+                .Where(b => b.TripId == id && b.Status == BookingStatus.Cancelled)
+                .ToListAsync();
+            context.Bookings.RemoveRange(cancelled);
+
+            // 5. הטיול עצמו (טבלת Trips). הקישורים לתגיות (TagTrip) נמחקים אוטומטית
             context.Trips.Remove(trip);
+
             await context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
             return NoContent();
         }
-
         // POST /trips/5/tags/2?userId=1 - הוספת תגית לטיול
         [HttpPost("{id}/tags/{tagId}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

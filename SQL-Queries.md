@@ -14,28 +14,31 @@ LINQ:
 ```csharp
 context.Users
     .AsNoTracking()
-    .Where(u => !u.Bookings.Any())
+        .Where(u => !u.Bookings.Any(b => b.Status == BookingStatus.Active))
     .Select(u => new UserDto { Id = u.Id, Name = u.Name, FullName = u.FullName, Role = u.Role.ToString() })
     .ToListAsync();
 ```
 
 SQL שנוצר:
 ```sql
-SELECT [u].[Id], [u].[Name], [u].[FullName], CAST([u].[Role] AS nvarchar(max)) AS [Role]
-FROM [Users] AS [u]
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM [Bookings] AS [b]
-    WHERE [u].[Id] = [b].[UserId])
+ SELECT [u].[Id], [u].[Name], [u].[FullName], CAST([u].[Role] AS nvarchar(max)) AS [Role]
+      FROM [Users] AS [u]
+      WHERE NOT EXISTS (
+          SELECT 1
+          FROM [Bookings] AS [b]
+          WHERE [u].[Id] = [b].[UserId] AND [b].[Status] = N'Active')
+
 ```
 
 מה ראינו:
-- `!Any()` תורגם ל-`NOT EXISTS` – הבדיקה כולה נעשית במסד, ההזמנות לא נטענות לזיכרון.
+
+מה ראינו:
+- `!Any(b => b.Status == Active)` תורגם ל-`NOT EXISTS` עם תנאי `AND [b].[Status] = N'Active'` – הבדיקה כולה נעשית במסד, ההזמנות לא נטענות לזיכרון.
+- התנאי שבתוך `Any` נכנס ל-WHERE של תת-השאילתה: מחפשים רק הזמנה **פעילה**. משתמשת בלי הזמנות, או שכל ההזמנות שלה בוטלו, לא תמצא כזו, ולכן תופיע בדוח.
 - `SELECT 1` – ל-EXISTS לא משנה מה נשלף, רק האם קיימת שורה. יעיל.
 - נשלפו רק 4 עמודות בזכות ה-Select ל-DTO. PasswordHash לא יצא מהמסד.
 - `ToString()` על ה-enum תורגם ל-`CAST` בתוך המסד.
 
----
 
 ## שאילתה 2: GET /bookings?userId= (ההזמנות של משתמשת)
 

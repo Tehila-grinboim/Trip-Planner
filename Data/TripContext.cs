@@ -34,7 +34,7 @@ namespace TripPlannerApi.Data
                 new { TripsId = 1, TagsId = 3 },
                  new { TripsId = 2, TagsId = 2 },
                 new { TripsId = 3, TagsId = 1 }
-     ));
+            ));
             // ---------- Booking ----------
             modelBuilder.Entity<Booking>().Property(b => b.Status).HasConversion<string>();
 

@@ -53,14 +53,14 @@ namespace TripPlannerApi.Data
             );
 
             modelBuilder.Entity<Trip>().HasData(
-                new Trip { Id = 1, Name = "טיול 1", Destination = "צפון", Date = new DateTime(2027, 3, 10), Price = 150, MaxPeople = 40, Description = "תיאור טיול 1", ImageUrl = "images/trip1.jpg" },
-                new Trip { Id = 2, Name = "טיול 2", Destination = "דרום", Date = new DateTime(2027, 3, 20), Price = 220, MaxPeople = 30, Description = "תיאור טיול 2", ImageUrl = "images/trip2.jpg" },
-                new Trip { Id = 3, Name = "טיול 3", Destination = "מרכז", Date = new DateTime(2027, 4, 5), Price = 90, MaxPeople = 50, Description = "תיאור טיול 3", ImageUrl = "images/trip3.jpg" },
-                new Trip { Id = 4, Name = "טיול 4", Destination = "צפון", Date = new DateTime(2027, 4, 18), Price = 300, MaxPeople = 20, Description = "תיאור טיול 4", ImageUrl = "images/trip4.jpg" },
-                new Trip { Id = 5, Name = "טיול 5", Destination = "ירושלים", Date = new DateTime(2027, 5, 2), Price = 120, MaxPeople = 45, Description = "תיאור טיול 5", ImageUrl = "images/trip5.jpg" },
-                new Trip { Id = 6, Name = "טיול 6", Destination = "דרום", Date = new DateTime(2027, 5, 15), Price = 250, MaxPeople = 25, Description = "תיאור טיול 6", ImageUrl = "images/trip6.jpg" },
-                new Trip { Id = 7, Name = "טיול 7", Destination = "מרכז", Date = new DateTime(2027, 6, 1), Price = 80, MaxPeople = 60, Description = "תיאור טיול 7", ImageUrl = "images/trip7.jpg" },
-                new Trip { Id = 8, Name = "טיול 8", Destination = "צפון", Date = new DateTime(2026, 11, 1), Price = 180, MaxPeople = 35, Description = "טיול שכבר עבר", ImageUrl = "images/trip8.jpg" }
+                new Trip { Id = 1, Name = "טיול 1", Destination = "פריז", Date = new DateTime(2027, 3, 10), Price = 150, MaxPeople = 40, Description = "תיאור טיול 1", ImageUrl = "images/trip1.jpg" },
+                new Trip { Id = 2, Name = "טיול 2", Destination = "לונדון", Date = new DateTime(2027, 3, 20), Price = 220, MaxPeople = 30, Description = "תיאור טיול 2", ImageUrl = "images/trip2.jpg" },
+                new Trip { Id = 3, Name = "טיול 3", Destination = "בודפסט", Date = new DateTime(2027, 4, 5), Price = 90, MaxPeople = 50, Description = "תיאור טיול 3", ImageUrl = "images/trip3.jpg" },
+                new Trip { Id = 4, Name = "טיול 4", Destination = "וינה", Date = new DateTime(2027, 4, 18), Price = 300, MaxPeople = 20, Description = "תיאור טיול 4", ImageUrl = "images/trip4.jpg" },
+                new Trip { Id = 5, Name = "טיול 5", Destination = "רומא", Date = new DateTime(2027, 5, 2), Price = 120, MaxPeople = 45, Description = "תיאור טיול 5", ImageUrl = "images/trip5.jpg" },
+                new Trip { Id = 6, Name = "טיול 6", Destination = "טביליסי", Date = new DateTime(2027, 5, 15), Price = 250, MaxPeople = 25, Description = "תיאור טיול 6", ImageUrl = "images/trip6.jpg" },
+                new Trip { Id = 7, Name = "טיול 7", Destination = "ניו יורק", Date = new DateTime(2027, 6, 1), Price = 80, MaxPeople = 60, Description = "תיאור טיול 7", ImageUrl = "images/trip7.jpg" },
+                new Trip { Id = 8, Name = "טיול 8", Destination = "הודו", Date = new DateTime(2026, 11, 1), Price = 180, MaxPeople = 35, Description = "טיול שכבר עבר", ImageUrl = "images/trip8.jpg" }
             );
 
             modelBuilder.Entity<Booking>().HasData(

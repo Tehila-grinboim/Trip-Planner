@@ -203,89 +203,89 @@ namespace TripPlannerApi.Migrations
                         {
                             Id = 1,
                             Date = new DateTime(2027, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "תיאור טיול 1",
+                            Description = "5 ימים בפריז, כולל טיסות, מלון וארוחות בוקר. מגדל אייפל, שיט על נהר הסיין ויום בגנים, בקצב רגוע ובמסלולים נגישים.",
                             Destination = "פריז",
                             ImageUrl = "images/trip1.jpg",
                             MaxPeople = 40,
-                            Name = "טיול 1",
-                            Price = 150m
+                            Name = "פריז למשפחות",
+                            Price = 3890m
                         },
                         new
                         {
                             Id = 2,
                             Date = new DateTime(2027, 3, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "תיאור טיול 2",
+                            Description = "5 ימים בלונדון, כולל טיסות ומלון במרכז העיר. ביג בן, גשר המצודה והשווקים, במסלולים ארוכים ברגל שמתאימים למי שאוהב ללכת הרבה.",
                             Destination = "לונדון",
                             ImageUrl = "images/trip2.jpg",
                             MaxPeople = 30,
-                            Name = "טיול 2",
-                            Price = 220m
+                            Name = "לונדון ברגל",
+                            Price = 4290m
                         },
                         new
                         {
                             Id = 3,
                             Date = new DateTime(2027, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "תיאור טיול 3",
+                            Description = "4 ימים בבודפסט, כולל טיסות ומלון. בניין הפרלמנט, שיט ערב על הדנובה ויום בפארק העירוני, מתאים גם לילדים.",
                             Destination = "בודפסט",
                             ImageUrl = "images/trip3.jpg",
                             MaxPeople = 50,
-                            Name = "טיול 3",
-                            Price = 90m
+                            Name = "בודפסט על הדנובה",
+                            Price = 2490m
                         },
                         new
                         {
                             Id = 4,
                             Date = new DateTime(2027, 4, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "תיאור טיול 4",
+                            Description = "3 ימים בווינה, כולל טיסה ומלון. ארמון שנברון והגנים שלו, העיר העתיקה ובתי הקפה, בקבוצה קטנה.",
                             Destination = "וינה",
                             ImageUrl = "images/trip4.jpg",
                             MaxPeople = 20,
-                            Name = "טיול 4",
-                            Price = 300m
+                            Name = "וינה בשלושה ימים",
+                            Price = 1500m
                         },
                         new
                         {
                             Id = 5,
                             Date = new DateTime(2027, 5, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "תיאור טיול 5",
+                            Description = "5 ימים ברומא, כולל טיסות, מלון ומדריך. הקולוסיאום, הפורום הרומי ומזרקת טרווי, עם ערב חופשי בטרסטוורה.",
                             Destination = "רומא",
                             ImageUrl = "images/trip5.jpg",
                             MaxPeople = 45,
-                            Name = "טיול 5",
-                            Price = 120m
+                            Name = "רומא העתיקה",
+                            Price = 3290m
                         },
                         new
                         {
                             Id = 6,
                             Date = new DateTime(2027, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "תיאור טיול 6",
+                            Description = "7 ימים בגאורגיה, כולל טיסות, מלונות והסעות. העיר העתיקה של טביליסי, מבצר נריקלה ויומיים בהרי הקווקז.",
                             Destination = "טביליסי",
                             ImageUrl = "images/trip6.jpg",
                             MaxPeople = 25,
-                            Name = "טיול 6",
-                            Price = 250m
+                            Name = "טביליסי והקווקז",
+                            Price = 3690m
                         },
                         new
                         {
                             Id = 7,
                             Date = new DateTime(2027, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "תיאור טיול 7",
+                            Description = "8 ימים בניו יורק, כולל טיסות ומלון במנהטן. אמפייר סטייט, סנטרל פארק, פסל החירות וגשר ברוקלין.",
                             Destination = "ניו יורק",
                             ImageUrl = "images/trip7.jpg",
                             MaxPeople = 60,
-                            Name = "טיול 7",
-                            Price = 80m
+                            Name = "ניו יורק הגדולה",
+                            Price = 9900m
                         },
                         new
                         {
                             Id = 8,
                             Date = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Description = "טיול שכבר עבר",
+                            Description = "14 ימים בצפון הודו, כולל טיסות, מלונות ומדריך. דלהי, הטאג' מהאל באגרה והארמונות של ג'איפור.",
                             Destination = "הודו",
                             ImageUrl = "images/trip8.jpg",
                             MaxPeople = 35,
-                            Name = "טיול 8",
-                            Price = 180m
+                            Name = "הודו הקלאסית",
+                            Price = 11900m
                         });
                 });
 

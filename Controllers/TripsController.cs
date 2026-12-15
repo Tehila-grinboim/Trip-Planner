@@ -43,6 +43,9 @@ namespace TripPlannerApi.Controllers
                 query = query.Where(t => t.Date >= q.FromDate.Value);
             if (q.ToDate.HasValue)
                 query = query.Where(t => t.Date <= q.ToDate.Value);
+            if (q.BookedByUserId.HasValue)
+                query = query.Where(t => t.Bookings.Any(b =>
+                    b.UserId == q.BookedByUserId.Value && b.Status == BookingStatus.Active));
 
             // 3. ספירה - כמה טיולים עברו את הסינון, לפני שחותכים לעמודים
             int totalCount = await query.CountAsync();
@@ -326,7 +329,7 @@ namespace TripPlannerApi.Controllers
 
             trip.Tags.Remove(tag);
             await context.SaveChangesAsync();
-            return NoContent();
+            return NoContent(); 
         }
 
         // פונקציות עזר

@@ -67,11 +67,11 @@
 | 1 | בלי פרמטרים | 200, `totalCount` = 8, ראשון: טיול 8 (הכי מוקדם) |
 | 2 | `?destination=צפון` | 200, 3 טיולים (1, 4, 8) |
 | 3 | `?destination=צפ` | 200, 3 טיולים (Contains) |
-| 4 | `?minPrice=100&maxPrice=200` | 200, טיולים 1, 5, 8 |
+| 4 | `?minPrice=3000&maxPrice=4000` | 200, טיולים 1, 5, 6 |
 | 5 | `?minPrice=300&maxPrice=100` | 400 – מינימום גדול ממקסימום |
 | 6 | `?fromDate=2027-04-01&toDate=2027-05-31` | 200, טיולים 3, 4, 5, 6 |
-| 7 | `?sortBy=price&sortDir=desc` | 200, ראשון: טיול 4 (300) |
-| 8 | `?sortBy=price` | 200, ראשון: טיול 7 (80) |
+| 7 | `?sortBy=price&sortDir=desc` | 200, ראשון: טיול 8 (11900) |
+| 8 | `?sortBy=price` | 200, ראשון: טיול 4 (1500) |
 | 9 | `?sortBy=abc` | 200, ממוין לפי תאריך |
 | 10 | `?pageSize=3&page=3` | 200, טיולים 6, 7, `totalPages` = 3 |
 | 11 | `?page=99` | 200, רשימה ריקה, `totalCount` = 8 |

@@ -53,14 +53,14 @@ namespace TripPlannerApi.Data
             );
 
             modelBuilder.Entity<Trip>().HasData(
-                new Trip { Id = 1, Name = "טיול 1", Destination = "פריז", Date = new DateTime(2027, 3, 10), Price = 150, MaxPeople = 40, Description = "תיאור טיול 1", ImageUrl = "images/trip1.jpg" },
-                new Trip { Id = 2, Name = "טיול 2", Destination = "לונדון", Date = new DateTime(2027, 3, 20), Price = 220, MaxPeople = 30, Description = "תיאור טיול 2", ImageUrl = "images/trip2.jpg" },
-                new Trip { Id = 3, Name = "טיול 3", Destination = "בודפסט", Date = new DateTime(2027, 4, 5), Price = 90, MaxPeople = 50, Description = "תיאור טיול 3", ImageUrl = "images/trip3.jpg" },
-                new Trip { Id = 4, Name = "טיול 4", Destination = "וינה", Date = new DateTime(2027, 4, 18), Price = 300, MaxPeople = 20, Description = "תיאור טיול 4", ImageUrl = "images/trip4.jpg" },
-                new Trip { Id = 5, Name = "טיול 5", Destination = "רומא", Date = new DateTime(2027, 5, 2), Price = 120, MaxPeople = 45, Description = "תיאור טיול 5", ImageUrl = "images/trip5.jpg" },
-                new Trip { Id = 6, Name = "טיול 6", Destination = "טביליסי", Date = new DateTime(2027, 5, 15), Price = 250, MaxPeople = 25, Description = "תיאור טיול 6", ImageUrl = "images/trip6.jpg" },
-                new Trip { Id = 7, Name = "טיול 7", Destination = "ניו יורק", Date = new DateTime(2027, 6, 1), Price = 80, MaxPeople = 60, Description = "תיאור טיול 7", ImageUrl = "images/trip7.jpg" },
-                new Trip { Id = 8, Name = "טיול 8", Destination = "הודו", Date = new DateTime(2026, 11, 1), Price = 180, MaxPeople = 35, Description = "טיול שכבר עבר", ImageUrl = "images/trip8.jpg" }
+                new Trip { Id = 1, Name = "פריז למשפחות", Destination = "פריז", Date = new DateTime(2027, 3, 10), Price = 3890, MaxPeople = 40, Description = "5 ימים בפריז, כולל טיסות, מלון וארוחות בוקר. מגדל אייפל, שיט על נהר הסיין ויום בגנים, בקצב רגוע ובמסלולים נגישים.", ImageUrl = "images/trip1.jpg" },
+                new Trip { Id = 2, Name = "לונדון ברגל", Destination = "לונדון", Date = new DateTime(2027, 3, 20), Price = 4290, MaxPeople = 30, Description = "5 ימים בלונדון, כולל טיסות ומלון במרכז העיר. ביג בן, גשר המצודה והשווקים, במסלולים ארוכים ברגל שמתאימים למי שאוהב ללכת הרבה.", ImageUrl = "images/trip2.jpg" },
+                new Trip { Id = 3, Name = "בודפסט על הדנובה", Destination = "בודפסט", Date = new DateTime(2027, 4, 5), Price = 2490, MaxPeople = 50, Description = "4 ימים בבודפסט, כולל טיסות ומלון. בניין הפרלמנט, שיט ערב על הדנובה ויום בפארק העירוני, מתאים גם לילדים.", ImageUrl = "images/trip3.jpg" },
+                new Trip { Id = 4, Name = "וינה בשלושה ימים", Destination = "וינה", Date = new DateTime(2027, 4, 18), Price = 1500, MaxPeople = 20, Description = "3 ימים בווינה, כולל טיסה ומלון. ארמון שנברון והגנים שלו, העיר העתיקה ובתי הקפה, בקבוצה קטנה.", ImageUrl = "images/trip4.jpg" },
+                new Trip { Id = 5, Name = "רומא העתיקה", Destination = "רומא", Date = new DateTime(2027, 5, 2), Price = 3290, MaxPeople = 45, Description = "5 ימים ברומא, כולל טיסות, מלון ומדריך. הקולוסיאום, הפורום הרומי ומזרקת טרווי, עם ערב חופשי בטרסטוורה.", ImageUrl = "images/trip5.jpg" },
+                new Trip { Id = 6, Name = "טביליסי והקווקז", Destination = "טביליסי", Date = new DateTime(2027, 5, 15), Price = 3690, MaxPeople = 25, Description = "7 ימים בגאורגיה, כולל טיסות, מלונות והסעות. העיר העתיקה של טביליסי, מבצר נריקלה ויומיים בהרי הקווקז.", ImageUrl = "images/trip6.jpg" },
+                new Trip { Id = 7, Name = "ניו יורק הגדולה", Destination = "ניו יורק", Date = new DateTime(2027, 6, 1), Price = 9900, MaxPeople = 60, Description = "8 ימים בניו יורק, כולל טיסות ומלון במנהטן. אמפייר סטייט, סנטרל פארק, פסל החירות וגשר ברוקלין.", ImageUrl = "images/trip7.jpg" },
+                new Trip { Id = 8, Name = "הודו הקלאסית", Destination = "הודו", Date = new DateTime(2026, 11, 1), Price = 11900, MaxPeople = 35, Description = "14 ימים בצפון הודו, כולל טיסות, מלונות ומדריך. דלהי, הטאג' מהאל באגרה והארמונות של ג'איפור.", ImageUrl = "images/trip8.jpg" }
             );
 
             modelBuilder.Entity<Booking>().HasData(
